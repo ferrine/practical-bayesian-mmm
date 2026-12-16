@@ -30,4 +30,5 @@ computer-science students from a partner university. Both cohorts know classical
 | `mmm/lectures/bNN/` | Part 2 slide decks; `b01/figures.typ` draws B1's charts |
 | `lib/style.typ` | the shared slide theme: touying Metropolis on white, Fira Sans / Math / Mono |
 | `shell.nix` | the self-contained toolchain (its own nixpkgs pin): Typst and fonts |
-| `build.sh` | `nix-shell --run ./build.sh` compiles every deck to PDF beside its source |
+| `Makefile` | `nix-shell --run make` compiles every deck to PDF beside its source; `make data` regenerates figure data |
+| `.github/workflows/build.yml` | CI: builds every deck with the same pinned shell and uploads the PDFs as the `slides` artifact |

@@ -1,0 +1,22 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  slides:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      # shell.nix pins its own nixpkgs, so this is the same toolchain as locally.
+      - name: Build every deck
+        run: nix-shell --run 'make -j'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slides
+          path: "**/*.pdf"
+          if-no-files-found: error

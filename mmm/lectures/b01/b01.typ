@@ -4,7 +4,8 @@
 #show: course-slides.with(
   title: [What did my marketing money actually do?],
   subtitle: [B1 · Why measure],
-  lecture: [Advanced Bayesian MMM · Lecture 1 of 6],
+  course: [Advanced Bayesian MMM],
+  lecture: [Lecture 1 of 6],
 )
 
 #title-slide()

@@ -7,7 +7,7 @@
 # Typst reads fonts from TYPST_FONT_PATHS and packages from the store, so nothing
 # is fetched at compile time.
 #
-#   nix-shell --run ./build.sh       # every deck -> a PDF beside its source
+#   nix-shell --run make             # every deck -> a PDF beside its source
 let
   # A pinned nixpkgs-unstable snapshot.
   nixpkgs = builtins.fetchTarball {
@@ -30,6 +30,8 @@ in
 pkgs.mkShell {
   packages = [
     typst
+    pkgs.gnumake
+    pkgs.python3 # lectures/*/make_data.py: figure data, standard library only
     pkgs.poppler-utils # pdftoppm: slide PNGs for the feedback doc
   ] ++ fonts;
 

@@ -18,14 +18,14 @@
   social: rgb("#c9a227"),
 )
 
-#let course-slides(title: [], subtitle: [], lecture: [], body) = {
+#let course-slides(title: [], subtitle: [], course: [], lecture: [], body) = {
   show: metropolis-theme.with(
     aspect-ratio: "16-9",
     footer: self => self.info.subtitle,
     config-info(
       title: title,
       subtitle: subtitle,
-      author: [Advanced Marketing Mix Modelling],
+      author: course,
       date: lecture,
     ),
     config-colors(
